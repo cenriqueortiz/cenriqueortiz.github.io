@@ -1,0 +1,16 @@
+---
+import BaseLayout from './BaseLayout.astro';
+const { title, subtitle, category, series, status } = Astro.props;
+---
+<BaseLayout title={`${title} — Carlos Enrique Ortiz`} description={subtitle || title}>
+  <article class="article-shell narrow">
+    <header class="article-header">
+      <a class="eyebrow back-link" href="/writing/">← Writing</a>
+      <p class="kicker">{category}{series && ` · ${series}`}</p>
+      <h1>{title}</h1>
+      {subtitle && <p class="article-deck">{subtitle}</p>}
+      {status !== 'published' && <span class="status">Essay forthcoming</span>}
+    </header>
+    <div class="prose"><slot /></div>
+  </article>
+</BaseLayout>

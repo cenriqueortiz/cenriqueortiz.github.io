@@ -1,0 +1,10 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+---
+<BaseLayout title="Projects — Carlos Enrique Ortiz" description="Selected systems and engineering projects across four decades.">
+  <header class="page-header"><p class="eyebrow">Projects</p><h1 class="page-title">Selected systems</h1><p class="lede">Project histories focused on the problem, architecture, tradeoffs, and lessons—not just the finished artifact. Several entries are intentionally concise while the archive is developed.</p></header>
+  <p class="eyebrow filter-label">{projects.length} archive entries</p>
+  <div class="list-grid">{projects.map((project) => <a class="list-item" href={`/projects/${project.id}/`}><div><h2>{project.data.title}</h2><p>{project.data.summary}</p></div><span class="meta">{project.data.era}<br />{project.data.status === 'forthcoming' ? 'Archive in progress' : project.data.status}</span><span class="arrow">→</span></a>)}</div>
+</BaseLayout>

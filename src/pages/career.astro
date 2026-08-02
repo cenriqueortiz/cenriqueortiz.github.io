@@ -1,0 +1,14 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+const eras = [
+  { years: '1983–1989', title: 'Mission-Critical Computing', text: 'The beginning: IBM, NASA, and Space Shuttle software. An education in real-time systems, strict constraints, disciplined process, and the meaning of reliability when software and physical systems meet.', tags: ['IBM', 'NASA', 'Space Shuttle'] },
+  { years: '1990–1999', title: 'Enterprise & Distributed Systems', text: 'A decade focused on enterprise software and the growing challenge of coordinating work across distributed systems. Detailed project histories will be added as source material is assembled.', tags: ['Enterprise software', 'Distributed systems'] },
+  { years: '2000–2009', title: 'Mobile Computing', text: 'Work across Java, J2ME, and Android as computing moved into people’s hands. This era included two technical books and sustained engagement with emerging mobile platforms.', tags: ['Java', 'J2ME', 'Android', 'Technical publishing'] },
+  { years: '2010–2020', title: 'Cloud & Global Scale', text: 'Engineering at Amazon brought systems thinking into an environment of global reach, high availability, and constant change. Further details will be published with appropriate care for confidentiality.', tags: ['Amazon', 'Cloud scale', 'Commerce'] },
+  { years: '2020–Present', title: 'AI, Data & Intelligent Systems', text: 'Work spanning investment management, enterprise AI and data, graph-based intelligence, and independent research and writing about the technical and civic consequences of artificial intelligence.', tags: ['Stronghold', 'SHI International', 'Graphica Intelligence', 'AI & Society'] },
+];
+---
+<BaseLayout title="Career — Carlos Enrique Ortiz" description="Four decades of engineering, organized as a sequence of technical eras.">
+  <header class="page-header"><p class="eyebrow">Career</p><h1 class="page-title">Four decades of engineering</h1><p class="lede">A career is more than a list of employers. These chapters trace how the problems, constraints, and scale of software changed—and what remained constant.</p></header>
+  <div class="timeline">{eras.map((era) => <section class="era"><time>{era.years}</time><div><h2>{era.title}</h2><p>{era.text}</p><ul>{era.tags.map((tag) => <li>{tag}</li>)}</ul></div></section>)}</div>
+</BaseLayout>

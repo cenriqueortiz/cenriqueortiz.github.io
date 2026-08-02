@@ -1,0 +1,31 @@
+---
+import { nav } from '../config';
+const current = Astro.url.pathname;
+---
+<header class="site-header">
+  <a class="wordmark" href="/" aria-label="Carlos Enrique Ortiz, home">
+    <span>CEO</span><small>Engineering Archive</small>
+  </a>
+  <button class="menu-button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+  <nav id="site-nav" aria-label="Primary navigation">
+    {nav.map((item) => <a href={item.href} aria-current={current.startsWith(item.href) ? 'page' : undefined}>{item.label}</a>)}
+  </nav>
+  <button class="theme-button" aria-label="Toggle color theme" title="Toggle color theme"><span aria-hidden="true">◐</span></button>
+</header>
+<script is:inline>
+  const root = document.documentElement;
+  const savedTheme = localStorage.getItem('theme');
+  const preferredDark = matchMedia('(prefers-color-scheme: dark)').matches;
+  root.dataset.theme = savedTheme || (preferredDark ? 'dark' : 'light');
+  document.querySelector('.theme-button')?.addEventListener('click', () => {
+    root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    localStorage.setItem('theme', root.dataset.theme);
+  });
+  const menu = document.querySelector('.menu-button');
+  const nav = document.querySelector('#site-nav');
+  menu?.addEventListener('click', () => {
+    const open = menu.getAttribute('aria-expanded') === 'true';
+    menu.setAttribute('aria-expanded', String(!open));
+    nav?.toggleAttribute('data-open', !open);
+  });
+</script>
