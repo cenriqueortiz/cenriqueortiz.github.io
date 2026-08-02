@@ -1,0 +1,19 @@
+---
+import BaseLayout from './BaseLayout.astro';
+const { title, summary, era, organizations = [], technologies = [], status, confidential } = Astro.props;
+---
+<BaseLayout title={`${title} — Carlos Enrique Ortiz`} description={summary}>
+  <article class="article-shell">
+    <header class="article-header">
+      <a class="eyebrow back-link" href="/projects/">← Projects</a>
+      <h1>{title}</h1>
+      <p class="article-deck">{summary}</p>
+      <div class="article-meta"><span>{era}</span><span>{organizations.join(' · ')}</span><span>{status === 'forthcoming' ? 'Archive in progress' : status}</span></div>
+    </header>
+    {confidential && <aside class="confidential-note">Some implementation details and business metrics are omitted or generalized because the work was confidential.</aside>}
+    <div class="article-grid">
+      <div class="prose"><slot /></div>
+      <aside class="article-aside"><p class="eyebrow">Technologies & domains</p><ul>{technologies.map((item: string) => <li>{item}</li>)}</ul></aside>
+    </div>
+  </article>
+</BaseLayout>

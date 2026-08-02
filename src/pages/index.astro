@@ -1,0 +1,30 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+const projects = (await getCollection('projects')).filter((p) => p.data.featured).sort((a, b) => a.data.order - b.data.order).slice(0, 5);
+const essay = (await getCollection('essays')).find((item) => item.data.featured);
+const work = essay ? [essay, ...projects] : projects;
+---
+<BaseLayout>
+  <section class="hero">
+    <div>
+      <p class="role-line">Systems Engineer · Software Architect · Engineering Leader</p>
+      <h1>Carlos Enrique Ortiz</h1>
+      <p class="hero-intro">Forty years designing mission-critical software—from the Space Shuttle to distributed AI platforms, enterprise architecture, and applied machine learning.</p>
+    </div>
+    <p class="hero-note">Engineering is not only about building systems. It is also about understanding how technology changes people, organizations, and society.</p>
+  </section>
+  <section class="section">
+    <div class="section-head"><p class="eyebrow">Selected work / 01</p><div><h2>Systems, decisions, and ideas</h2><p>A growing archive of projects and writing across mission-critical computing, mobile systems, cloud scale, and artificial intelligence.</p></div></div>
+    <div class="work-grid">
+      {work.map((item, i) => {
+        const isEssay = item.collection === 'essays';
+        return <a class="work-card" href={isEssay ? `/writing/${item.id}/` : `/projects/${item.id}/`}><span class="index">0{i + 1} / {isEssay ? item.data.category : item.data.era}</span><h3>{item.data.title}</h3><p>{isEssay ? item.data.subtitle : item.data.summary}</p></a>;
+      })}
+    </div>
+  </section>
+  <section class="section">
+    <div class="section-head"><p class="eyebrow">Working principles / 02</p><div><h2>How I approach systems</h2></div></div>
+    <div class="principles"><div><h3>Understand the whole</h3><p>Architecture starts with context: the people, constraints, failure modes, and consequences surrounding the software.</p></div><div><h3>Make tradeoffs visible</h3><p>Good decisions become durable when their assumptions and costs are written clearly enough to revisit.</p></div><div><h3>Design for change</h3><p>Systems endure when boundaries are deliberate, ownership is explicit, and complexity is added only when earned.</p></div></div>
+  </section>
+</BaseLayout>
